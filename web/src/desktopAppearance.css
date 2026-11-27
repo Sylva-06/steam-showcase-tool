@@ -1,0 +1,281 @@
+/* An original desktop skin inspired by Catppuccin Latte/Mocha and the reference's
+   standard glass preset: 5px blur, quiet borders, restrained depth, no animated glows. */
+.desktop-app {
+  --page: #eff1f5;
+  --page-muted: #e6e9ef;
+  --surface: #eff1f5;
+  --surface-muted: #e6e9ef;
+  --surface-rgb: 239 241 245;
+  --ink: #4c4f69;
+  --ink-soft: #5c5f77;
+  --ink-muted: #6c6f85;
+  --ink-rgb: 76 79 105;
+  --line: rgb(76 79 105 / 0.12);
+  --line-strong: rgb(76 79 105 / 0.23);
+  --link: #1e66f5;
+  --apple-blue: #1e66f5;
+  --apple-blue-dark: #1757d7;
+  --apple-blue-light: #1e66f5;
+  --accent-rgb: 30 102 245;
+  --accent-ink: #fff;
+  --glass-fill: rgb(255 255 255 / 0.64);
+  --glass-inner: rgb(255 255 255 / 0.3);
+  --glass-control: #fbfcfe;
+  --glass-shine: rgb(255 255 255 / 0.85);
+  --glass-shadow: 0 12px 40px rgb(76 79 105 / 0.055);
+  --nav-glass: rgb(239 241 245 / 0.78);
+  --warning: #9a5900;
+  --success: #257a35;
+  --error: #d20f39;
+  --control-hover: rgb(76 79 105 / 0.07);
+  --radius-panel: 20px;
+  --radius-card: 14px;
+  --radius-field: 11px;
+  --shell-inline: clamp(20px, 3.4vw, 48px);
+  --content-width: 1200px;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  --font-text: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  background: linear-gradient(145deg, #eff1f5, #e6e9ef 65%, #e9ebf2);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-text);
+}
+
+:root[data-theme='dark'] .desktop-app {
+  --page: #11111b;
+  --page-muted: #181825;
+  --surface: #1e1e2e;
+  --surface-muted: #181825;
+  --surface-rgb: 30 30 46;
+  --ink: #cdd6f4;
+  --ink-soft: #bac2de;
+  --ink-muted: #a6adc8;
+  --ink-rgb: 205 214 244;
+  --line: rgb(205 214 244 / 0.11);
+  --line-strong: rgb(205 214 244 / 0.23);
+  --link: #89b4fa;
+  --apple-blue: #89b4fa;
+  --apple-blue-dark: #a0c3fc;
+  --apple-blue-light: #89b4fa;
+  --accent-rgb: 137 180 250;
+  --accent-ink: #11111b;
+  --glass-fill: rgb(30 30 46 / 0.58);
+  --glass-inner: rgb(30 30 46 / 0.27);
+  --glass-control: rgb(24 24 37 / 0.68);
+  --glass-shine: rgb(205 214 244 / 0.075);
+  --glass-shadow: 0 16px 48px rgb(0 0 0 / 0.16);
+  --nav-glass: rgb(17 17 27 / 0.78);
+  --warning: #f9e2af;
+  --success: #a6e3a1;
+  --error: #f38ba8;
+  --control-hover: rgb(205 214 244 / 0.07);
+  background: linear-gradient(145deg, #181825, #11111b 65%, #14141e);
+  background-attachment: fixed;
+}
+
+.desktop-app .global-nav {
+  height: 62px;
+  top: 12px;
+  margin: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--nav-glass);
+  backdrop-filter: blur(12px) saturate(125%);
+  box-shadow: inset 0 1px var(--glass-shine), var(--glass-shadow);
+}
+.desktop-app .global-nav-inner { width: auto; padding-inline: 20px; gap: 22px; }
+.desktop-app .global-nav-brand { color: var(--ink); font-size: 15px; font-weight: 650; letter-spacing: -0.02em; }
+.desktop-app .global-nav-brand::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 10px; border-radius: 3px; background: var(--apple-blue); box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.1); }
+.desktop-app .global-nav-links { gap: 4px; justify-content: flex-start; }
+.desktop-app .global-nav-link { min-height: 36px; padding: 0 12px; border-radius: 10px; color: var(--ink-muted); font-size: 13px; white-space: nowrap; }
+.desktop-app .global-nav-link::after { display: none; }
+.desktop-app .global-nav-link.active { color: var(--link); background: rgb(var(--accent-rgb) / 0.12); }
+.desktop-app .global-nav-link:not(.active):hover { color: var(--ink); background: var(--control-hover); }
+.desktop-app .global-nav-actions { gap: 12px; }
+.desktop-app .nav-help, .desktop-app .nav-source, .desktop-app .nav-theme { color: var(--ink-muted); font-size: 12px; }
+.desktop-app .nav-help:hover, .desktop-app .nav-source:hover, .desktop-app .nav-theme:hover { color: var(--ink); }
+.desktop-app .global-nav .nav-theme:not(:disabled):hover { color: var(--ink); background: var(--control-hover); }
+.desktop-app .nav-version { color: var(--ink-muted); font-size: 11px; }
+.desktop-app .nav-language { min-height: 32px; min-width: 94px; border-radius: 9px; border-color: var(--line); background-color: var(--glass-inner); color: var(--ink-soft); font-size: 12px; }
+.desktop-app .nav-menu-toggle, .desktop-app .nav-menu-current { color: var(--ink-soft); }
+.desktop-app .global-nav-menu.open { background: var(--surface); border-color: var(--line); }
+
+.desktop-app .hero { display: block; padding-top: 42px; padding-bottom: 20px; border: 0; background: transparent; text-align: left; color: var(--ink); }
+.desktop-app .hero-copy { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 7px 18px; justify-items: start; align-items: center; }
+.desktop-app .hero h1 { font-size: 24px; font-weight: 650; line-height: 1.3; letter-spacing: -0.035em; }
+.desktop-app .hero-summary { grid-column: 1; font-size: 13px; margin: 0; color: var(--ink-muted); letter-spacing: 0; }
+.desktop-app .hero-actions { display: none; }
+.desktop-app .desktop-status { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: center; gap: 9px; margin: 0; color: var(--ink-muted); font-size: 12px; }
+.desktop-app .desktop-status > span:first-child { width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
+.desktop-app .desktop-status-divider { height: 12px; width: 1px; margin: 0 2px; background: var(--line-strong); }
+.desktop-app .workspace-frame { padding-top: 0; background: transparent; padding-bottom: 24px; }
+.desktop-app .panel {
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--glass-fill);
+  backdrop-filter: blur(5px) saturate(115%);
+  box-shadow: inset 0 1px var(--glass-shine), var(--glass-shadow);
+}
+.desktop-app .panel h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.03em; }
+.desktop-app .panel-intro { font-size: 13px; line-height: 1.7; margin: 9px 0 23px; color: var(--ink-muted); letter-spacing: 0; max-width: 70ch; }
+.desktop-app .config-groups { grid-template-columns: minmax(0, 1.75fr) minmax(270px, 1fr); align-items: start; gap: 16px; counter-reset: setup; }
+.desktop-app .config-group { counter-increment: setup; min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--glass-inner); box-shadow: inset 0 1px var(--glass-shine); }
+.desktop-app .config-group > h3 { display: flex; align-items: center; gap: 9px; margin-bottom: 20px; color: var(--ink); font-size: 14px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.desktop-app .config-group > h3::before { content: counter(setup, decimal-leading-zero); display: inline-grid; place-items: center; width: 25px; height: 25px; border-radius: 8px; background: rgb(var(--accent-rgb) / 0.1); color: var(--link); font-size: 10px; font-variant-numeric: tabular-nums; }
+.desktop-app .form-grid { gap: 16px; }
+.desktop-app .form-grid-budget { grid-template-columns: minmax(0, 1fr); }
+.desktop-app .form-grid-budget > .field-fps { grid-column: 1; }
+.desktop-app label { padding: 0; gap: 8px; border: 0; background: transparent; color: var(--ink-soft); font-size: 12px; font-weight: 500; letter-spacing: 0; }
+.desktop-app .field-note, .desktop-app .config-note { color: var(--ink-muted); font-size: 12px; line-height: 1.7; letter-spacing: 0; }
+.desktop-app .field-source { padding-top: 16px; border-top: 1px solid var(--line); border-radius: 0; }
+.desktop-app input, .desktop-app select, .desktop-app textarea {
+  min-height: 42px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-field);
+  background-color: var(--glass-control); color: var(--ink); font-size: 13px; line-height: 1.45; letter-spacing: 0;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.035);
+}
+.desktop-app input:not(:disabled):hover, .desktop-app select:not(:disabled):hover, .desktop-app textarea:not(:disabled):hover { border-color: rgb(var(--ink-rgb) / 0.34); }
+.desktop-app input:focus-visible, .desktop-app select:focus-visible, .desktop-app textarea:focus-visible { border-color: var(--apple-blue); box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.13); outline: none; }
+.desktop-app select { padding-right: 32px; }
+.desktop-app input[type='number'], .desktop-app input[type='text'], .desktop-app select, .desktop-app textarea { appearance: none; }
+.desktop-app select option { background: var(--surface); color: var(--ink); }
+.desktop-app input:disabled, .desktop-app select:disabled, .desktop-app textarea:disabled { background: rgb(var(--ink-rgb) / 0.035); color: var(--ink-muted); border-color: var(--line); opacity: 0.72; }
+.desktop-app input[type='file'] { padding: 6px; font-size: 12px; }
+.desktop-app input[type='file']::file-selector-button { min-height: 30px; margin-right: 10px; padding: 5px 12px; border-radius: 7px; border: 1px solid var(--line); background: rgb(var(--accent-rgb) / 0.1); color: var(--link); font-size: 12px; }
+.desktop-app input[type='checkbox'] { min-height: 0; width: 16px; height: 16px; padding: 0; }
+.desktop-app input[type='range'] { min-height: 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.desktop-app .switch-control input { width: 100%; height: 100%; min-height: 0; padding: 0; }
+.desktop-app .switch-card { padding: 12px 14px; min-height: 54px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass-inner); }
+.desktop-app .switch-thumb { background: var(--ink); }
+.desktop-app .switch-control input:checked + .switch-track .switch-thumb { background: var(--accent-ink); }
+.desktop-app .actions { gap: 9px; margin-top: 20px; }
+.desktop-app .field-input-row > button { flex: none; white-space: nowrap; }
+.desktop-app .panel button:not(.inline-link), .desktop-app .panel .btn { min-height: 38px; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-inner); color: var(--ink-soft); font-size: 12px; box-shadow: none; transition: background 140ms ease, border-color 140ms ease; }
+.desktop-app .panel button:not(.inline-link):not(:disabled):hover { background: var(--control-hover); border-color: var(--line-strong); transform: none; }
+.desktop-app .panel .btn.btn-primary { background: var(--apple-blue); border-color: transparent; color: var(--accent-ink); font-weight: 650; }
+.desktop-app .panel .btn.btn-primary:not(:disabled):hover { background: var(--apple-blue-dark); border-color: transparent; color: var(--accent-ink); }
+.desktop-app .panel button:disabled { opacity: 0.42; }
+.desktop-app .panel .btn.btn-danger { color: var(--error); border-color: rgb(var(--ink-rgb) / 0.08); }
+.desktop-app button:focus-visible { outline: 2px solid var(--apple-blue); outline-offset: 3px; box-shadow: none; }
+.desktop-app .subpanel, .desktop-app .guide-card, .desktop-app .result-card, .desktop-app .progress-panel, .desktop-app .log-box, .desktop-app .warn-box, .desktop-app .raw-mode-card, .desktop-app .lossy-group { background: var(--glass-inner); border-color: var(--line); box-shadow: none; }
+.desktop-app .subpanel h3, .desktop-app .guide-card h3, .desktop-app .log-box h3 { font-size: 16px; }
+.desktop-app .progress-head strong, .desktop-app .progress-label { color: var(--ink); }
+.desktop-app .progress-fill { background: var(--apple-blue); }
+.desktop-app .progress-track, .desktop-app .library-limit-bar { background: rgb(var(--ink-rgb) / 0.09); }
+.desktop-app .progress-label, .desktop-app .progress-time, .desktop-app .log-box pre { font-size: 12px; line-height: 1.65; }
+.desktop-app .desktop-storage { padding: 18px 20px; margin-top: 0; border-radius: 14px; border-color: var(--line); background: var(--glass-inner); }
+.desktop-app .desktop-storage h3 { font-size: 15px; }
+.desktop-app .desktop-storage-row { padding: 12px 0; }
+.desktop-app .desktop-storage-row strong { font-size: 12px; }
+.desktop-app .desktop-storage code { font-size: 12px; }
+.desktop-app .desktop-storage-note { font-size: 12px; }
+.desktop-app .library-meta, .desktop-app .library-limit, .desktop-app .library-empty { font-size: 13px; }
+.desktop-app .library-limit { padding: 16px; background: var(--glass-inner); border-color: var(--line); }
+.desktop-app .library-limit-note { color: var(--ink-muted); font-size: 12px; }
+.desktop-app .app-disclaimer { padding-top: 0; padding-bottom: 24px; color: var(--ink-muted); font-size: 10px; opacity: 0.75; }
+.desktop-app .changelog, .desktop-app .source-editor, .desktop-app .runtime-failure, .desktop-app .onboarding-card { color: var(--ink); background: var(--surface); border-color: var(--line-strong); border-radius: 18px; box-shadow: var(--glass-shadow); }
+.desktop-app dialog::backdrop { background: rgb(0 0 0 / 0.4); backdrop-filter: blur(3px); }
+.desktop-app .steam-script, .desktop-app .steam-console-note, .desktop-app .source-editor-group { background: var(--glass-inner); border-color: var(--line); }
+.desktop-app ::selection { background: rgb(var(--accent-rgb) / 0.25); }
+
+@media (max-width: 1250px) {
+  .desktop-app .nav-version, .desktop-app .nav-source { display: none; }
+  .desktop-app .global-nav-inner { gap: 12px; }
+}
+@media (max-width: 1080px) {
+  .desktop-app .config-groups { grid-template-columns: minmax(0, 1fr); }
+  .desktop-app .form-grid-budget { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .desktop-app .global-nav-menu.open { margin-top: 8px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--glass-shadow); }
+  .desktop-app .global-nav-link { min-height: 42px; }
+  .desktop-app .hero-copy { grid-template-columns: 1fr; }
+  .desktop-app .desktop-status { grid-column: 1; grid-row: 3; margin-top: 4px; }
+  .desktop-app .panel { padding: 22px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .desktop-app .global-nav, .desktop-app .panel { backdrop-filter: none; background: var(--surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop-app *, .desktop-app *::before, .desktop-app *::after { transition: none !important; animation: none !important; }
+}
+
+/* Approved V3 desktop appearance and workspace refinements. */
+
+:root[data-theme='dark'] .desktop-app {
+  --page: #111111; --page-muted: #171717;
+  --surface: #1b1b1b; --surface-muted: #181818; --surface-rgb: 27 27 27;
+  --ink: #eeeeee; --ink-soft: #c8c8c8; --ink-muted: #a6a6a6; --ink-rgb: 238 238 238;
+  --line: rgb(255 255 255 / .11); --line-strong: rgb(255 255 255 / .20);
+  --link: #a7b9dc; --apple-blue: #91a8d1; --apple-blue-dark: #a8badd;
+  --apple-blue-light: #a7b9dc; --accent-rgb: 145 168 209; --accent-ink: #111111;
+  --glass-fill: rgb(27 27 27 / .30); --glass-inner: rgb(255 255 255 / .018);
+  --glass-control: rgb(10 10 10 / .45); --glass-shine: rgb(255 255 255 / .15);
+  --glass-shadow: 0 20px 55px rgb(0 0 0 / .32); --nav-glass: rgb(27 27 27 / .35);
+  --success: #b7c9b7; --control-hover: rgb(255 255 255 / .065);
+  --font-text: 'Segoe UI Variable Text', 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(ellipse 1100px 780px at 0% -8%, rgb(74 88 127 / .40), transparent 78%),
+    radial-gradient(ellipse 800px 680px at 100% 90%, rgb(255 255 255 / .018), transparent 78%),
+    linear-gradient(150deg, #181818, #111111 65%, #101010);
+  background-attachment: fixed; font-weight: 400;
+}
+.desktop-app .global-nav-brand { font-weight: 600; font-size: 15px; }
+.desktop-app .global-nav-link { font-size: 14px; font-weight: 400; }
+.desktop-app .hero h1, .desktop-app .panel h2 { font-weight: 600; }
+.desktop-app .hero-summary, .desktop-app .panel-intro { font-size: 14px; }
+.desktop-app .config-group > h3 { font-size: 15px; font-weight: 600; }
+.desktop-app label { font-size: 14px; font-weight: 400; }
+.desktop-app input, .desktop-app select, .desktop-app textarea { font-size: 14px; font-weight: 400; }
+.desktop-app .field-note, .desktop-app .config-note { font-size: 12px; line-height: 1.7; }
+.desktop-app .panel button:not(.inline-link), .desktop-app .panel .btn { font-size: 14px; font-weight: 400; }
+.desktop-app .panel .btn.btn-primary { font-weight: 600; }
+.desktop-app .field-source { padding-top: 18px; }
+:root[data-theme='dark'] .desktop-app .global-nav-brand::before { background: #b7becb; box-shadow: 0 0 0 4px rgb(255 255 255 / .04); }
+:root[data-theme='dark'] .desktop-app .global-nav-link.active { color: #eeeeee; background: rgb(255 255 255 / .075); }
+:root[data-theme='dark'] .desktop-app .config-group > h3::before { background: rgb(255 255 255 / .06); color: #b8beca; }
+:root[data-theme='dark'] .desktop-app .desktop-status > span:first-child { background: #bbc3bb; }
+:root[data-theme='dark'] .desktop-app .panel { border-top-color: rgb(255 255 255 / .20); border-bottom-color: rgb(255 255 255 / .065); box-shadow: inset 0 1px rgb(255 255 255 / .06), var(--glass-shadow); }
+:root[data-theme='dark'] .desktop-app .config-group { background: rgb(27 27 27 / .18); border-top-color: rgb(255 255 255 / .17); box-shadow: inset 0 1px rgb(255 255 255 / .035), 0 8px 25px rgb(0 0 0 / .12); }
+:root[data-theme='dark'] .desktop-app .config-group:nth-child(2) { background: rgb(20 20 20 / .35); }
+:root[data-theme='dark'] .desktop-app input, .desktop-app select, .desktop-app textarea { box-shadow: inset 0 2px 5px rgb(0 0 0 / .20), 0 1px rgb(255 255 255 / .025); }
+/* Final V3 panel contrast and spacing. */
+:root[data-theme='dark'] .desktop-app {
+  --glass-fill: rgb(25 25 25 / .20);
+  --ink-muted: #b0b0b0;
+}
+:root[data-theme='dark'] .desktop-app .panel { border-color: rgb(255 255 255 / .065); border-top-color: rgb(255 255 255 / .14); box-shadow: inset 0 1px rgb(255 255 255 / .035), 0 20px 55px rgb(0 0 0 / .25); }
+:root[data-theme='dark'] .desktop-app .config-group { background: rgb(25 25 25 / .30); border-color: rgb(255 255 255 / .065); border-top-color: rgb(255 255 255 / .13); box-shadow: inset 0 1px rgb(255 255 255 / .025), 0 8px 25px rgb(0 0 0 / .10); }
+:root[data-theme='dark'] .desktop-app .config-group:nth-child(2) { background: rgb(18 18 18 / .40); }
+.desktop-app .hero h1, .desktop-app .panel h2 { font-weight: 500; }
+:root[data-theme='dark'] .desktop-app .panel-intro { margin-bottom: 22px; color: #b0b0b0; }
+.desktop-app .form-grid { gap: 18px; }
+.desktop-app .form-grid-budget { gap: 22px; }
+.desktop-app .field-help-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+:root[data-theme='dark'] .desktop-app .field-help { color: #b0b0b0; font-size: 12px; line-height: 1.7; }
+.desktop-app .field-help summary { cursor: pointer; }
+.desktop-app .field-help summary:hover { color: #eee; }
+.desktop-app .field-help p { margin: 6px 0 0; max-width: 65ch; }
+.desktop-app .field-source { padding-top: 16px; }
+.desktop-app .conversion-actions { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.desktop-app .conversion-actions .actions { margin: 0; }
+.desktop-app .conversion-actions button[hidden] { display: none !important; }
+.desktop-app .conversion-actions .btn-primary { min-height: 42px; min-width: 124px; }
+:root[data-theme='dark'] .desktop-app .conversion-action-note { color: #b0b0b0; font-size: 12px; }
+.desktop-app .height-background-fields { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 16px; align-items: start; }
+.desktop-app .height-background-fields > label { min-width: 0; }
+.desktop-app .height-background-fields .field-help-row { grid-column: 1 / -1; }
+.desktop-app .field-help { color: var(--ink-muted); }
+.desktop-app .field-help summary:hover { color: var(--ink); }
+.desktop-app .config-groups { grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); }
+.desktop-app .nav-advanced { position: relative; }
+.desktop-app .nav-advanced > summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
+.desktop-app .nav-advanced > summary::after { content: '⌄'; margin-left: 5px; }
+.desktop-app .nav-advanced-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 170px; padding: 6px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); box-shadow: var(--glass-shadow); }
+.desktop-app .nav-advanced-menu button { width: 100%; text-align: left; }
+.desktop-app .guide-advanced { margin-top: 22px; }
+.desktop-app .guide-advanced > summary { cursor: pointer; margin-bottom: 16px; color: var(--ink-soft); }
+@media (max-width: 1080px) { .desktop-app .config-groups { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 980px) { .desktop-app .nav-advanced-menu { position: static; margin: 6px 0; } }
+@media (max-width: 600px) { .desktop-app .height-background-fields { grid-template-columns: minmax(0, 1fr); } .desktop-app .conversion-actions { flex-wrap: wrap; } }
+

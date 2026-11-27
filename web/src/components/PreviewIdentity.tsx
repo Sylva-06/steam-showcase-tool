@@ -1,0 +1,1 @@
+export function PreviewMark(){return <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="21" height="21" rx="4" fill="none" stroke="currentColor" strokeWidth="2.5"/><path d="M10 28h14a4 4 0 0 0 4-4V10M8 17l5-5 6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>}
