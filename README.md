@@ -1,6 +1,6 @@
 # Steam 展柜工具 · Steam Artwork Desktop
 
-Steam 展柜工具面向 Windows x64，支持展柜切图、音乐与文字模板以及 Steam 上传指引。媒体在本机处理。
+Steam 展柜工具面向 Windows x64，支持展柜切图、音乐与文字模板以及 Steam 上传指引。
 
 从 [Releases](https://github.com/Sylva-06/steam-showcase-tool/releases/latest) 下载 Windows 便携包。完整解压后运行 `SteamArtworkDesktop.exe`。升级时保留原目录下的 `data/`，并保留自行选择的作品保存目录。
 
